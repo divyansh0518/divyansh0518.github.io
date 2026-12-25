@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Divyansh Rahangdale, robotics engineer</title>
+<meta name="description" content="Divyansh Rahangdale designs and builds legged robots, humanoids and the actuators that move them. Research intern at IISc Bengaluru.">
+<meta property="og:title" content="Divyansh Rahangdale, robotics engineer">
+<meta property="og:description" content="Legged robots, humanoids and the actuators that move them.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://divyansh0518.github.io/assets/img/og.jpg">
+<meta name="theme-color" content="#006B4A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23006B4A'/%3E%3Cpath d='M8 6h8a10 10 0 0 1 0 20H8z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero" id="top">
+  <nav class="nav" aria-label="Main">
+    <a href="#robots">Robots</a>
+    <a href="#research">Research</a>
+    <a href="#teaching">Teaching</a>
+    <a href="#contact">Contact</a>
+    <a class="cv" href="assets/Divyansh_Rahangdale_CV.pdf">CV</a>
+  </nav>
+  <div class="hero-text">
+    <h1>Divyansh<br>Rahangdale</h1>
+    <p class="lead">I design and build legged robots, humanoids, and the actuators that move them.</p>
+    <p class="now">Research intern at the Stochastic Robotics Lab, IISc Bengaluru.</p>
+    <p class="btns"><a class="btn" href="#robots">See the robots</a><a class="txt" href="mailto:divyansh.robotics@gmail.com">Email me</a></p>
+  </div>
+  <img class="hero-img" src="assets/img/anant-cutout.webp" width="960" height="1160" alt="Divyansh with his arm around Anant, the six-foot white 3D-printed humanoid he built" fetchpriority="high">
+</header>
+
+<main id="main">
+
+<section class="hexa" id="robots">
+  <div class="hexa-top">
+    <div class="hexa-text">
+      <h2>Hexapod<br>with an arm</h2>
+      <p class="sub">Six legs to get there. One arm to do something about it.</p>
+      <p>Legs can cross ground that stops a wheel, but a robot that arrives and cannot touch anything is only half useful. This one has 18 joints for walking and 6 more for grabbing.</p>
+      <p>A camera on the robot finds and classifies objects on board, then steers the arm to the target. I drive it from the controller I am holding here, with live video, from up to 1.2 km away.</p>
+      <dl class="spec">
+        <div><dt>Joints</dt><dd>24, metal-gear servos</dd></div>
+        <div><dt>Vision</dt><dd>UniHiker K10, on board</dd></div>
+        <div><dt>Radio</dt><dd>NRF24L01, 1,000 to 1,200 m</dd></div>
+      </dl>
+      <p><a class="txt" href="https://github.com/divyansh0518/hexapod-mobile-manipulator">Hexapod on GitHub</a></p>
+    </div>
+    <img src="assets/img/hexapod-cutout.webp" width="960" height="1280" alt="Divyansh sitting on the floor with the black six-legged robot, holding its handheld controller" loading="lazy">
+  </div>
+  <div class="gait">
+    <div class="gait-head">
+      <h3>Change how it walks</h3>
+      <div class="seg" role="group" aria-label="Gait">
+        <button type="button" data-gait="tripod" aria-pressed="true">Tripod</button>
+        <button type="button" data-gait="ripple" aria-pressed="false">Ripple</button>
+        <button type="button" data-gait="wave" aria-pressed="false">Wave</button>
+      </div>
+      <p id="gait-note" aria-live="polite"></p>
+    </div>
+    <canvas id="walk" role="img" aria-label="Simulated hexapod walking with the selected gait. Drag to look around it."></canvas>
+    <div class="gait-foot">
+      <canvas id="steps" role="img" aria-label="Footfall chart: a solid bar means that leg is on the ground"></canvas>
+      <p>Each row is one leg, and a solid bar means the foot is down. This is a simplified model running in your browser, not footage. Drag the robot to turn it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="anant" id="anant">
+  <div class="anant-pic">
+    <img src="assets/img/anant-detail.webp" width="690" height="940" alt="Anant with its face mechanism and rib cage exposed, patient vitals projected on the wall behind" loading="lazy">
+    <span class="pin" style="--x:53%;--y:11%">Face mechanism, silicone skin off</span>
+    <span class="pin" style="--x:17%;--y:23%">Live patient vitals, projected</span>
+    <span class="pin" style="--x:43%;--y:31%">Webcam</span>
+  </div>
+  <div class="anant-text">
+    <h2>Anant</h2>
+    <p class="sub">A six-foot humanoid that medical students can practise on.</p>
+    <p>Imported medical simulators cost ₹3 to 4 crore. Anant is a low-cost alternative: a full-size, 3D-printed patient with touch-sensitive silicone skin and a face that changes expression. A projector maps anatomy for clinical exams and rare-disease scenarios.</p>
+    <p>Take the medical software away and it is still a humanoid you can talk to. It recognises faces, remembers the conversation and answers by voice. Put on a Meta Quest 3 and it follows your gestures.</p>
+    <p>One computer could not do all of that at once, so I split the work. A Jetson Nano runs the AI, a Raspberry Pi 4B runs motors and sensors, and a protocol I wrote keeps the two in step.</p>
+    <dl class="spec">
+      <div><dt>Actuators</dt><dd>30+ high-torque servos</dd></div>
+      <div><dt>Sensors</dt><dd>20+, including resistive touch skin</dd></div>
+      <div><dt>Control</dt><dd>Voice, face recognition, XR teleoperation</dd></div>
+    </dl>
+    <p><a class="txt" href="https://github.com/divyansh0518/anant">Anant on GitHub</a></p>
+  </div>
+</section>
+
+<section class="pair">
+  <article>
+    <h2>Sahayak</h2>
+    <p class="sub">Say where the food goes, and it takes it there.</p>
+    <!-- Have a photo? Save it as assets/img/sahayak.jpg and it appears here on its own. -->
+    <img class="opt" data-src="assets/img/sahayak.jpg" alt="Sahayak, the dual-arm serving robot" hidden>
+    <canvas id="map" role="img" aria-label="Simulated robot mapping a restaurant floor and planning paths to tables"></canvas>
+    <p class="cap">Click anywhere on the floor to send it there. It only knows what its laser has already seen, so watch it change its mind.</p>
+    <p>A serving robot with two 6-joint arms, shelves and a wheeled base. Whisper turns speech into text, Gemini works out what you meant, and Nav2 drives. It maps with SLAM Toolbox and an RPLidar.</p>
+    <p>I wrote the ROS 2 control interface underneath: a Teensy holding wheel speed with 100 Hz PID, plus the IMU driver. Its custom undocking move lands within 2 cm.</p>
+    <p><a class="txt" href="https://github.com/divyansh0518/sahayak-robot">Sahayak on GitHub</a></p>
+  </article>
+  <article>
+    <h2>Tactile hand</h2>
+    <p class="sub">Five fingers that know when they are touching something.</p>
+    <!-- Have a photo? Save it as assets/img/hand.jpg and it appears here on its own. -->
+    <img class="opt" data-src="assets/img/hand.jpg" alt="Tendon-driven robotic hand" hidden>
+    <canvas id="finger" role="img" aria-label="A tendon-driven finger curling around a ball"></canvas>
+    <label class="pull">Pull the tendon<input id="pull" type="range" min="0" max="100" value="35"></label>
+    <p>Braided line rated to 200 lb runs through PTFE guides and curls each finger like a tendon. Springs open it again. Six servos move five fingers and the wrist.</p>
+    <p>Each fingertip is soft Ecoflex silicone with a magnet inside, above a Hall-effect sensor. Press the tip and the magnet moves, so the hand feels contact while it grasps.</p>
+    <p><a class="txt" href="https://github.com/divyansh0518/tendon-tactile-hand">Tactile hand on GitHub</a></p>
+  </article>
+</section>
+
+<section class="research" id="research">
+  <h2>Research</h2>
+  <div class="job">
+    <div>
+      <h3>Actuators for legged robots</h3>
+      <p class="meta">IISc Bengaluru, with Prof. Shishir N. Y. Kolathaya<br>July 2026 to now</p>
+    </div>
+    <div>
+      <p class="big">I take an actuator from CAD to a finished joint, then build the machines that try to wear it out.</p>
+      <p>That covers component selection, metal and 3D-printed parts, and assembly. The test benches adapt to different actuators: a dynamometer, an endurance rig and a backlash rig. My Python scripts collect the data and plot torque, speed, accuracy and backlash.</p>
+      <p>I am co-authoring a paper on the design and characterisation. The manuscript is in preparation.</p>
+    </div>
+  </div>
+  <div class="job">
+    <div>
+      <h3>Soft robotics for RoboAnalyzer</h3>
+      <p class="meta">IIT Delhi, with Prof. Subir Kumar Saha<br>June to August 2025</p>
+    </div>
+    <div>
+      <p>RoboAnalyzer is a 3D robotics simulator from the Mechatronics Lab. In a team of five, I helped add its soft robotics module: a tendon-driven tentacle arm with kinematic modelling, motion simulation and 3D visualisation.</p>
+    </div>
+  </div>
+  <div class="job">
+    <div><h3>Training</h3></div>
+    <div>
+      <p>Hands-on time with the Unitree G1 humanoid and Go2 quadruped at ROSCon India 2025. A 45-day course on industrial mobile robots at MechaMind Labs. Workshops at IIT Bombay and with RoboAnalyzer in Pune.</p>
+      <p>B.Tech in Information Technology (AI and Robotics) at MITS Gwalior, graduating 2028.</p>
+    </div>
+  </div>
+  <div class="job">
+    <div><h3>Tools I work with</h3></div>
+    <div>
+      <p>ROS 2, Nav2, MoveIt2 and SLAM Toolbox. Isaac Sim, Isaac Lab, Gazebo. Reinforcement learning, imitation learning and VLA models. Python, C++, Docker, Linux.</p>
+      <p>Jetson, Raspberry Pi, ESP32, Teensy. SolidWorks and Fusion 360, then FDM, SLA, SLS or metal printing.</p>
+    </div>
+  </div>
+</section>
+
+<section class="teach" id="teaching">
+  <h2>I teach 40,000 people how to build this stuff.</h2>
+  <div>
+    <p>More than 200 tutorials so far, with over 2 million views a month. They are about robotics, IoT and electronics, made for people who learn by building.</p>
+    <p>I also take robots into government schools and run workshops for students who rarely get to touch one.</p>
+    <p><a class="btn" href="https://www.instagram.com/divyansh.build/">Watch on Instagram</a></p>
+  </div>
+</section>
+</main>
+
+<footer class="contact" id="contact">
+  <h2>Building something that has to move? Write to me.</h2>
+  <a class="mail" href="mailto:divyansh.robotics@gmail.com">divyansh.robotics@gmail.com</a>
+  <ul>
+    <li><a href="https://github.com/divyansh0518">GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/divyansh-rahangdale">LinkedIn</a></li>
+    <li><a href="https://www.instagram.com/divyansh.build/">Instagram</a></li>
+    <li><a href="assets/Divyansh_Rahangdale_CV.pdf">Download CV</a></li>
+  </ul>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
